@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>기획서 : 내가 원하는 영화</title>
+  <style>
+    /* 기획서 양식 스타일 : 12주차 4차시 27장 예시와 같은 모양. 바꿔도 됩니다 */
+    :root { --deep: #1f3a68; --line: #d4dbe6; --head: #e8eef7; --bg: #f4f6fa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 20px 28px 40px; background: var(--bg); color: #222; font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif; font-size: 17px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+    header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; border-bottom: 3px solid var(--deep); padding-bottom: 8px; margin-bottom: 16px; }
+    header h1 { font-size: 28px; margin: 0; color: var(--deep); }
+    header p { margin: 0; color: #555; overflow-wrap: anywhere; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+    section { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px 14px; min-width: 0; }
+    section.wide { grid-column: 1 / -1; }
+    h2 { font-size: 20px; margin: 0 0 8px; color: var(--deep); }
+    ul { margin: 0; padding-left: 22px; }
+    p { margin: 4px 0; }
+    .tbl { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 16px; }
+    th, td { border: 1px solid #c9d2e0; padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { background: var(--head); white-space: nowrap; }
+    code { font-family: Consolas, "D2Coding", monospace; font-size: 15px; overflow-wrap: anywhere; }
+    figure { margin: 0; }
+    figure + figure { margin-top: 12px; }
+    figcaption { font-size: 15px; color: #555; margin-top: 4px; }
+    /* 주소창 모양 틀 : 주소 줄 + 캡처 그림 */
+    .shot { border: 1px solid #b8c2d2; border-radius: 6px; overflow: hidden; background: #fff; }
+    .shot .bar { background: #e9ecf1; padding: 4px 10px; font-family: Consolas, monospace; font-size: 14px; color: #333; overflow-wrap: anywhere; }
+    /* 그림 : 파일이 아직 없으면 빗금 상자로 보임 */
+    figure img { display: block; width: 100%; height: auto; min-height: 140px; max-height: 520px; object-fit: contain; background: repeating-linear-gradient(135deg, #fff 0 10px, #eef1f6 10px 20px); }
+    .sk { display: flex; gap: 12px; }
+    .sk figure { flex: 1; min-width: 0; margin-top: 0; }
+    /* TODO 상자 : 내 내용을 쓰면 지움 */
+    .todo { background: #fff4cc; border: 1px dashed #b38f00; border-radius: 4px; padding: 0 6px; color: #5c4700; }
+    #todo-left { display: none; background: #fff4cc; border: 2px solid #b38f00; border-radius: 8px; padding: 6px 14px; margin-bottom: 14px; color: #5c4700; font-weight: 700; }
+    @media (max-width: 760px) {
+      body { padding: 14px 14px 30px; }
+      .grid { grid-template-columns: 1fr; }
+      .sk { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <p id="todo-left"></p>
+
+  <header>
+    <h1>기말 프로젝트 기획서</h1>
+    <p>내가 원하는 영화 / https://hwakiki.github.io/web-final/plan/</p>
+  </header>
+
+  <div class="grid">
+    <section id="s1">
+      <h2>1. 이름, GitHub 아이디, 사이트 이름</h2>
+      <ul>
+        <li>이름 : 황규영</li>
+        <li>GitHub 아이디 : hwakiki</li>
+        <li>사이트 이름 : 내가 원하는 영화</li>
+      </ul>
+    </section>
+
+    <section id="s2">
+      <h2>2. 누구를 위한 사이트와 영화 사이트 계획</h2>
+      <p><b>한 줄</b> : TMDB 영화 목록·검색·상세와 KOBIS 일별 박스오피스를 한곳에서 살펴보는 웹 보드</p>
+      <ul>
+        <li>보드 : 상영 중 영화 카드 목록, 평점 배지, 제목 검색, 정렬(평점순, 최신 개봉순, 제목 가나다순), 찜 및 찜 모두 지우기</li>
+        <li>박스오피스 : 어제 기준 KOBIS 일별 박스오피스 순위, 관객수, 순위 변동, TMDB 포스터 매칭</li>
+        <li>상세 : 선택한 영화의 상세 정보(장르, 상영시간, 태그라인, 줄거리 등)</li>
+      </ul>
+    </section>
+
+    <section id="s3" class="wide">
+      <h2>3. 플러스원 페이지 : 해당 없음</h2>
+      <p>별도 플러스원 페이지는 두지 않고 TMDB 및 KOBIS API를 중심으로 구성합니다.</p>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr><th scope="col">API</th><th scope="col">제공기관</th><th scope="col">대표 요청 주소</th><th scope="col">키 이름</th><th scope="col">키 발급 상태</th></tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td>TMDB</td>
+            <td>TMDB</td>
+            <td><code>https://api.themoviedb.org/3/movie/now_playing?api_key=8a2a4f8712fe65ec3a4c9db95eb9da2c&amp;language=ko-KR</code></td>
+            <td><code>TMDB_KEY</code></td>
+            <td>받음</td>
+          </tr>
+          <tr>
+            <td>KOBIS</td>
+            <td>영화진흥위원회</td>
+            <td><code>https://www.kobis.or.kr/kobisopenapi/webservice/rest/boxoffice/searchDailyBoxOfficeList.json?key=e58ed88a0fe6b7711c9d4b5e0b03bad5&amp;targetDt=YYYYMMDD</code></td>
+            <td><code>KOBIS_KEY</code></td>
+            <td>받음</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="s4">
+      <h2>4. 주소창 호출 결과</h2>
+      <figure>
+        <div class="shot">
+          <div class="bar">https://www.kobis.or.kr/kobisopenapi/webservice/rest/boxoffice/searchDailyBoxOfficeList.json?key=e58ed88a0fe6b7711c9d4b5e0b03bad5&amp;targetDt=YYYYMMDD</div>
+          <img src="call.png" alt="주소창 호출 결과">
+        </div>
+        <figcaption>call.png : KOBIS 일별 박스오피스 응답 데이터 확인 화면</figcaption>
+      </figure>
+    </section>
+
+    <section id="s5">
+      <h2>5. 화면 스케치</h2>
+      <div class="sk">
+        <figure>
+          <img src="sketch-board.jpg" alt="보드 화면 스케치">
+          <figcaption>보드 : 검색, 정렬, 찜 및 영화 카드 목록 화면 구성</figcaption>
+        </figure>
+        <figure>
+          <img src="sketch-plusone.jpg" alt="플러스원 페이지 스케치">
+          <figcaption>플러스원 페이지 : 해당 없음(박스오피스·상세 화면 구성 스케치)</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="s6">
+      <h2>6. 퍼뜨릴 계획과 받고 싶은 페이지</h2>
+      <ul>
+        <li>누구에게 : 영화를 함께 보거나 추천작을 찾는 주변 사람들에게 공유</li>
+        <li>왜 쓸모 : 상영 중 영화 검색·정렬과 일별 박스오피스 순위·포스터를 한곳에서 확인 가능</li>
+        <li>받고 싶은 페이지 : 해당 없음</li>
+      </ul>
+    </section>
+
+    <section id="s7">
+      <h2>7. 13~15주차 일정과 위험, 대안</h2>
+      <ul>
+        <li>일정 : 기획서 작성 및 API 연동 / 보드·상세·박스오피스 구현 및 배포 / 최종 점검 및 제출(https://velog.io/@hwakiki/web-final)</li>
+        <li>API 호출 실패 또는 응답 지연 ⇒ 로딩·오류 상태 문구(setState) 안내 및 재시도</li>
+        <li>TMDB 포스터 매칭 누락 ⇒ 기본 대체 포스터(poster-fallback) 표시</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    // 남은 TODO 상자 수를 화면 맨 위에 알려 줌(다 지우면 띠가 사라짐). 이 script는 지우지 않아도 됩니다
+    const left = document.querySelectorAll(".todo").length;
+    if (left > 0) {
+      const box = document.querySelector("#todo-left");
+      box.textContent = "남은 TODO " + left + "곳 : 노란 점선 상자를 내 내용으로 바꾸세요";
+      box.style.display = "block";
+    }
+  </script>
+</body>
+</html>
