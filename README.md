@@ -52,4 +52,4 @@
 - 고친 것 1개 :
 
 ## 생성형 AI 사용 내역 (없으면 "없음")
-- 2026-11, 기말 프로젝트 보드·상세·박스오피스·고지·README 코드 작성 및 오류 수정 요청, 코드 초안 제공 및 반영, `config.js`, `keys.js`, `index.html`, `board.js`, `detail.html`, `detail.js`, `boxoffice.js`, `about.html`, `README.md`
+`
