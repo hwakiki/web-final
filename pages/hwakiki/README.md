@@ -5,7 +5,7 @@
 ## 쓰는 API
 | API 이름 | 제공기관 | 대표 요청 주소(키 자리는 KEY) | 키 이름 | 발급처와 승인 시간 |
 |---|---|---|---|---|
-| 국립어린이청소년도서관 사서추천도서(API_LIB_052) | 국립어린이청소년도서관 | https://api.kcisa.kr/openapi/API_LIB_052/request?serviceKey=KEY&numOfRows=12&pageNo=1 | DATA_GO_KR_KEY | 공공데이터포털 / 신청 후 승인 안내 기준 |
+| 국립어린이청소년도서관 사서추천도서(API_LIB_052) | 국립어린이청소년도서관 | https://api.kcisa.kr/openapi/API_LIB_052/request?serviceKey=KEY&numOfRows=12&pageNo=1 | service_Key | 공공데이터포털 / 2026년 11월 30일 |
 
 ## 가져가는 법(받는 사람이 할 일)
 1. 이 PR의 Files changed를 확인하고 리뷰 코멘트를 남긴 뒤 Merge합니다.
